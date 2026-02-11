@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Valentine</title>
+    <link rel="stylesheet" type="text/css" href="base.css" media="screen"/>
+    <link id="favicon-link" rel="icon" type="image/x-icon" href="">
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+
+    <main>
+        <div class="gifs">
+            <img id="gif" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3BnenBoOGhicjU4aGZ3dTVkYWdtY2piNnRrMTl2N2VnaWY5d2k5YyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8Og4UuBGsVhEEoSO0L/giphy.gif" >
+        </div>
+
+        <div class="prompt">
+            <h3>Will you be my Valentine?</h3>
+            <div class="buttons">
+                <button id="yes" onclick="yesClicked()">Yes</button>
+                <button id="no" onclick="resizeButton()">No</button>
+            </div>
+            <div id="grinchdiv" class="hidden">
+                <h3>Yay!</h3>
+                <button id="grinch" onclick="grinchClicked()">Can't Find an Outfit?</button>
+            </div>
+        </div>
+
+        
+
+    </main>
+
+</body>
+
+<script>
+
+    var scale = 1.5;
+
+    const firstgif = "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3BnenBoOGhicjU4aGZ3dTVkYWdtY2piNnRrMTl2N2VnaWY5d2k5YyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8Og4UuBGsVhEEoSO0L/giphy.gif";
+    const secondgif = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdnJhd2J4bTJ1eXd6bjdjMjE4MWp2bnVnbzRmYWxkaGFmcG1lamNjcyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QQAx4088l2UnMV2IyM/giphy.gif";
+    const thirdgif = "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzYwZ3o5ZTJkbmRlZDBhbnBlODdrd253NGh3Z2hsOTBmZnppaTN6ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7k3ThwwMXnHCE/giphy.gif";
+    const grinchgif = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm5uYTU3ODhwYTd2dGJiNm8zZm0wdDFvNmswbTd6MDY3NXgxZ2o0NCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/VvttqbWrKew5W/giphy.gif"
+
+    function makeFavicon() {
+
+        let canvas = document.createElement('canvas');
+        canvas.width = 16;
+        canvas.height = 16;
+
+        let ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#222222';
+        ctx.fillRect(0, 0, 16, 16);
+
+        let ctx2 = canvas.getContext("2d");
+        // ctx2.fillStyle = '#6878DE';
+        ctx2.font = "bold 10px Helvetica";
+        ctx2.fillText("❤️", 1, 12);
+
+        let link = document.getElementById("favicon-link");
+        link.href = canvas.toDataURL("image/x-icon");
+
+    }
+
+    function resizeButton() {
+
+        var grinchdiv = document.getElementById('grinchdiv');
+        grinchdiv.classList.add('hidden');
+
+        var gif = document.getElementById('gif');
+        if (gif.src != secondgif) {
+            gif.src = secondgif;
+        }
+
+        scale = scale + 0.5;
+        console.log('scale: ' + scale);
+
+        var yesbutton = document.getElementById('yes');
+        yesbutton.style.transform = `scale(${scale})`;
+        yesbutton.style.transition = 'transform 0.4s ease';
+
+        var nobutton = document.getElementById('no');
+        nobutton.style.transform = 'scale(.5)';
+        nobutton.style.transition = 'transform 0.4s ease';
+    }
+
+
+    function yesClicked() {
+        var grinchdiv = document.getElementById('grinchdiv');
+        grinchdiv.classList.remove('hidden');
+
+        var yesbutton = document.getElementById('yes');
+        yesbutton.style.transform = `scale(1)`;
+        yesbutton.style.transition = 'transform 0.4s ease';
+
+        var nobutton = document.getElementById('no');
+        nobutton.style.transform = 'scale(1)';
+        nobutton.style.transition = 'transform 0.4s ease';
+
+        var gif = document.getElementById('gif');
+        if (gif.src != thirdgif) {
+            gif.src = thirdgif;
+        }
+    }
+
+    function grinchClicked() {
+        var gif = document.getElementById('gif');
+        if (gif.src != grinchgif) {
+            gif.src = grinchgif;
+        }
+    }
+
+
+    window.onload = () => {
+        makeFavicon();
+    }
+
+</script>
+
+</html>
